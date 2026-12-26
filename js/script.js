@@ -1,31 +1,43 @@
-const form = document.getElementById('bookingForm');
+const form = document.querySelector('#booking form') || document.querySelector('form');
 const toast = document.getElementById('toast');
 
-form.addEventListener('submit', (e) => {
-  e.preventDefault();
-  const name = document.getElementById('name').value.trim();
-  const phone = document.getElementById('phone').value.trim();
-  const date = document.getElementById('date').value;
-  const guests = document.getElementById('guests').value || 'مشخص نشده';
-  const eventType = document.getElementById('eventType').value || 'مشخص نشده';
-  const notes = document.getElementById('notes').value.trim();
+if (form) {
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
 
-  const message =
-    `سلام، درخواست رزرو تالار عمارت لیلی:\n` +
-    `نام: ${name}\n` +
-    `شماره تماس: ${phone}\n` +
-    `تاریخ مراسم: ${date}\n` +
-    `تعداد مهمان: ${guests}\n` +
-    `نوع مراسم: ${eventType}` +
-    (notes ? `\nتوضیحات: ${notes}` : '');
+    const name = document.getElementById('name')?.value.trim() || '';
+    const phone = document.getElementById('phone')?.value.trim() || '';
+    const date = document.getElementById('date')?.value;
+    const guests = document.getElementById('guests')?.value || 'مشخص نشده';
+    const eventType = document.getElementById('eventType')?.value || 'مشخص نشده';
+    const notes = document.getElementById('notes')?.value.trim() || '';
 
-  if (navigator.clipboard) {
-    navigator.clipboard.writeText(message).catch(() => {});
-  }
+    const message =
+      'سلام، درخواست رزرو تالار عمارت لیلی\n' +
+      `نام: ${name}\n` +
+      `شماره تماس: ${phone}\n` +
+      `تاریخ مراسم: ${date}\n` +
+      `تعداد مهمان: ${guests}\n` +
+      `نوع مراسم: ${eventType}` +
+      (notes ? `\nتوضیحات: ${notes}` : '');
 
-  toast.style.display = 'block';
-  const telegramUrl = `https://t.me/+989132782234?text=${encodeURIComponent(message)}`;
-  window.open(telegramUrl, '_blank');
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(message).catch(() => {});
+    }
 
-  setTimeout(() => { toast.style.display = 'none'; }, 3500);
-});
+    if (toast) {
+      toast.style.display = 'block';
+      setTimeout(() => {
+        toast.style.display = 'none';
+      }, 3500);
+    }
+
+    const recipient = '09132782234';
+    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+    const separator = isIOS ? '&' : '?';
+    const smsUrl = `sms:${recipient}${separator}body=${encodeURIComponent(message)}`;
+
+    window.location.href = smsUrl;
+  });
+}
+
