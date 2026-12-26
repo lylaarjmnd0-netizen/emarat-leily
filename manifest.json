@@ -1,1 +1,17 @@
+{
+  "name": "تالار عمارت لیلی",
+  "short_name": "عمارت لیلی",
+  "start_url": "/emarat-leily/",
+  "scope": "/emarat-leily/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    {
+      "src": "favicon.jpeg?v=2",
+      "sizes": "192x192",
+      "type": "image/jpeg"
+    }
+  ]
+}
 
