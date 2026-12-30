@@ -231,7 +231,6 @@ footer {
   gap: 16px;
   width: 100%;
 }
-
 .gallery-item {
   margin: 0;
   border-radius: 12px;
@@ -249,4 +248,37 @@ footer {
 html, body {
   max-width: 100%;
   overflow-x: clip;
+}
+:root {
+  --bg: #ffffff;
+  --surface: #f7f5f2;
+  --text: #1c1917;
+  --muted: #57534e;
+  --border: #e7e5e4;
+  --accent: #b45309;
+}
+
+[data-theme="dark"] {
+  --bg: #12100e;
+  --surface: #1d1a17;
+  --text: #f5f5f4;
+  --muted: #a8a29e;
+  --border: #2e2924;
+  --accent: #d97706;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.theme-btn {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 8px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: inherit;
 }
